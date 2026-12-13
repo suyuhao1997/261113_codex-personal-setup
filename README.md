@@ -1,6 +1,6 @@
-> 完整快照保存在 `261113_codex-personal-setup.zip`。下载该文件并解压，进入解压后的 `261113_codex-personal-setup` 文件夹，再运行下面的恢复命令。ZIP内包含430个文件，含技能、MCP、清单和恢复脚本。
+> 完整快照保存在 `261113_codex-personal-setup.zip`。下载该文件并解压，进入解压后的 `261113_codex-personal-setup` 文件夹，再运行下面的恢复命令。ZIP内包含428个文件，含个人技能、MCP、清单和恢复脚本。
 >
-> ZIP SHA-256为 `49bb10d4829624d46dff195d1772bb3a61e95382f9c208c7c1adcf506a21fbb7`。
+> ZIP SHA-256为 `e30694fba27d00dcffa8e49999cafab32d469b93258bc5b4051bed1bee0094f3`。
 # 261113 Codex personal setup
 
 2026年11月13日备份，时区 Asia/Shanghai，所有者 SYH。
@@ -10,10 +10,10 @@
 - `skills/` 保存11个用户目录技能，包括个人PPT风格、图片转可编辑PPT、cell_su7、cell_no_ai及生物数据库技能的完整可用文件。
 - `instructions/AGENTS.md` 保存个人全局规则。
 - `mcp/` 保存Illustrator和WPS的本地修订版、依赖锁文件及来源记录。Zotero记录固定安装版本1.0.2。
-- `config/` 保存脱敏启动配置、插件开关、缓存插件清单及部分偏好。
+- `config/` 保存脱敏 MCP 启动配置及部分偏好。
 - `manifest.json` 说明备份范围，`checksums.json` 记录每个交付文件的SHA-256。
 
-插件清单中的“cached”只表示本机有缓存。实际已安装、账号可用及目标电脑支持情况，需要在新电脑的插件设置中确认。官方插件通过Codex重新安装和更新，清单不包含其受应用管理的运行时二进制。
+Codex 自带或应用托管的插件、缓存版本和插件开关不在本备份中；在新电脑安装 Codex 后由应用自行提供或管理。
 
 ## Windows恢复
 
@@ -34,7 +34,7 @@ py -3.13 restore_windows.py --restore-agents
 
 ## 插件与账号
 
-按 `config/plugin-switches.json` 和 `config/plugin-inventory.json` 在Codex插件界面恢复相应插件。电脑端浏览器扩展需重新启用。GitHub等账号连接、OAuth授权、cell_su7的小描密钥需要在新电脑重新配置。
+电脑端浏览器扩展需重新启用。GitHub等账号连接、OAuth授权、cell_su7的小描密钥需要在新电脑重新配置。
 
 本仓库排除了 `auth.json`、`secrets/`、API密钥、OAuth令牌、DPAPI密文、聊天数据库、日志、运行缓存及虚拟环境。实际上传前进行凭据模式扫描和文件清单核验。保存的脚本可能包含“读取密钥”的代码及环境变量名称，这些属于工具实现。
 

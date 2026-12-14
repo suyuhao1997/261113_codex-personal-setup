@@ -1,6 +1,6 @@
 # 个人技能与 MCP 迁移手册
 
-更新日期：2026-12-14（北京时间）。仓库：`suyuhao1997/261113_codex-personal-setup`，私有仓库。
+更新日期：2026-12-14（北京时间）。仓库：`suyuhao1997/261113_codex-personal-setup`，公开仓库。
 
 ## 1. 备份包含什么
 
@@ -12,14 +12,14 @@
 
 ## 2. 在另一台 Codex Windows 电脑恢复
 
-1. 登录有权限的 GitHub 账号，下载 ZIP 和对应的 `.sha256.txt`，核对哈希后解压。
+1. 下载 ZIP 和对应的 `.sha256.txt`，核对哈希后解压。
 2. 安装 Codex、Python 3.11+、Node.js 22+，以及需要的 Zotero、Illustrator、WPS、Prism 本机软件。
 3. 在解压目录运行 `py -3.13 restore_windows.py --check`；通过后运行 `py -3.13 restore_windows.py --restore-agents`。恢复脚本会备份已有全局规则和配置；同名技能默认跳过，确需替换时用 `--overwrite-skills`。
 4. 核对新电脑 Prism 安装路径和 `mcp_servers.prism.env.PRISM_EXE`。重启 Codex；重新授权 Consensus、Zotero 等账号；分别进行只读连通测试。
 
 ## 3. 在豆包或其他客户端使用
 
-仓库地址本身只是位置。私有仓库必须有 GitHub 访问授权；没有授权时，先下载 ZIP，再上传到目标客户端允许读取的位置。目标客户端还必须支持自定义技能或 MCP；仅粘贴 URL 不会自动安装。
+仓库地址可公开读取文件，但目标客户端还必须支持 GitHub 文件读取、自定义技能或 MCP；仅粘贴 URL 不会自动安装。如果豆包不能直接读取仓库，先下载 ZIP，再上传到它允许读取的位置。
 
 豆包工作应使用工作模式与“本地电脑”；对话模式无法安装 Skill。官方安装指南说明豆包工作可以复制用户 Skills，但目标配置目录仍需在本机确认：<https://docs.volcengine.com/docs/agent-toolkit/agent-auto-install-guide?lang=zh>。先让豆包读取本手册和 `manifest.json`，确认实际加载目录、已有同名技能和覆盖范围，再从 ZIP 的 `skills/` 安装个人技能并在新任务验证。
 
